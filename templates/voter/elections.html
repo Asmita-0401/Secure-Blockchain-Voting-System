@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% from "voter/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Elections | AetherVote{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='voter-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='elections.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('elections') }}
+
+
+    <main class="main">
+
+        {{ topbar('Elections', 'Browse and participate in elections') }}
+
+
+        <section class="elections-content">
+
+            <div class="elections-header">
+
+                <div>
+
+                    <h1>
+                        Available <span>Elections</span>
+                    </h1>
+
+                    <p>
+                        View and participate in elections available to you.
+                    </p>
+
+                </div>
+
+                <div class="verification-status{{ '' if voter.identity_verified else ' pending' }}">
+
+                    <span class="status-dot"></span>
+
+                    {{ 'Identity verified' if voter.identity_verified else 'Verification pending' }}
+
+                </div>
+
+            </div>
+
+
+            <div class="section">
+
+                <div class="section-heading">
+
+                </div>
+
+
+                <div class="elections-grid">
+
+{% for e in active_elections %}
+
+                    <div class="election-card">
+
+                        <div class="election-top">
+
+                            <div class="election-info">
+
+                                <div class="election-icon">
+                                    {% if 'Student Council' in e.name %}
+                                        <i data-lucide="users"></i>
+                                    {% elif 'Department Representative' in e.name %}
+                                        <i data-lucide="graduation-cap"></i>
+                                    {% elif 'Academic Committee' in e.name %}
+                                        <i data-lucide="book-open-check"></i>
+                                    {% else %}
+                                        <i data-lucide="vote"></i>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+
+                                    <div class="election-name">
+                                        {{ e.name }}
+                                    </div>
+
+                                    <div class="election-type">
+                                        {{ e.type }}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="open-badge">
+                                Voting Open
+                            </div>
+
+                        </div>
+
+                        <div class="election-details">
+
+                            <div class="detail">
+                                <span>Voting started</span>
+                                <strong>{{ e.starts_display }}</strong>
+                            </div>
+
+                            <div class="detail">
+                                <span>Voting ends</span>
+                                <strong>{{ e.ends_display }}</strong>
+                            </div>
+
+                            <div class="detail">
+                                <span>Your status</span>
+                                <strong>{{ 'Voted' if e.id in voted_ids else 'Not voted' }}</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="election-action">
+                            <a href="{{ url_for('election_details', id=e.id) }}" class="primary-btn">
+                                View Election
+                            </a>
+                        </div>
+
+                    </div>
+{% else %}
+                    <div class="elections-empty">
+                        No active elections right now. Check back soon.
+                    </div>
+{% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <div class="section-title">
+                            Upcoming Elections
+                        </div>
+
+                        <div class="section-subtitle">
+                            Voting has not started yet
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="elections-grid">
+
+{% for e in upcoming_elections %}
+
+                    <div class="election-card upcoming-card">
+
+                        <div class="election-top">
+
+                            <div class="election-info">
+
+                                <div class="election-icon">
+                                    {% if 'Student Council' in e.name %}
+                                        <i data-lucide="users"></i>
+                                    {% elif 'Department Representative' in e.name %}
+                                        <i data-lucide="graduation-cap"></i>
+                                    {% elif 'Academic Committee' in e.name %}
+                                        <i data-lucide="book-open-check"></i>
+                                    {% else %}
+                                        <i data-lucide="vote"></i>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+
+                                    <div class="election-name">
+                                        {{ e.name }}
+                                    </div>
+
+                                    <div class="election-type">
+                                        {{ e.type }}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="upcoming-badge">
+                                Upcoming
+                            </div>
+
+                        </div>
+
+                        <div class="election-details">
+
+                            <div class="detail">
+                                <span>Voting starts</span>
+                                <strong>{{ e.starts_display }}</strong>
+                            </div>
+
+                            <div class="detail">
+                                <span>Voting ends</span>
+                                <strong>{{ e.ends_display }}</strong>
+                            </div>
+
+                            <div class="detail">
+                                <span>Status</span>
+                                <strong>Not started</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="election-action">
+                            <div class="disabled-btn">
+                                Voting Not Open
+                            </div>
+                        </div>
+
+                    </div>
+{% else %}
+                    <div class="elections-empty">
+                        No upcoming elections scheduled.
+                    </div>
+{% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="security-card">
+
+                <div class="security-content">
+
+                    <div class="security-shield">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-keyhole preview-icon"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+                    </div>
+
+                    <div>
+
+                        <h3>Your vote is protected</h3>
+
+                        <p>
+                            AetherVote uses secure authentication,
+                            identity verification and blockchain-backed
+                            verification to protect the integrity of
+                            your vote.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

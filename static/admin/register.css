@@ -1,0 +1,181 @@
+/* =========================================================
+   AETHERVOTE — ADMIN REGISTER
+   ========================================================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 570px;
+
+    background: rgba(14, 19, 32, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+
+    padding: 42px;
+
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-header .brand {
+    justify-content: center;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    box-shadow: 0 8px 25px rgba(67, 97, 238, 0.25);
+}
+
+.brand-mark span {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.brand-name {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand-name span {
+    color: #7188ff;
+}
+
+.register-header h1 {
+    font-size: 29px;
+    letter-spacing: -0.8px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cbd1dd;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    background: #111827;
+    border: 1px solid #252d3d;
+    border-radius: 10px;
+
+    color: #ffffff;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #566075;
+}
+
+.form-group input:focus {
+    border-color: #526eff;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.10);
+}
+
+.terms {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+
+    margin: 5px 0 22px;
+
+    color: #737e92;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.terms input {
+    margin-top: 3px;
+    accent-color: #526eff;
+}
+
+.terms a {
+    color: #7188ff;
+}
+
+.primary-btn {
+    width: 100%;
+    height: 50px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #4361ee, #5a4ff3);
+
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 12px 25px rgba(67, 97, 238, 0.22);
+    transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+
+    color: #69748a;
+    font-size: 13px;
+}
+
+.login-link a {
+    color: #7188ff;
+    font-weight: 600;
+}
+
+.form-alert {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 99, 71, 0.08);
+    border: 1px solid rgba(255, 99, 71, 0.3);
+    color: #ff9d8a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .auth-container {
+        padding: 28px 22px;
+    }
+}

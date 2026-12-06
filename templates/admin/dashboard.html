@@ -1,0 +1,227 @@
+```html
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('dashboard') }}
+
+    <main class="main">
+
+        {{ topbar('Dashboard', 'Election administration overview') }}
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor elections, voters, candidates, and voting activity.</p>
+                </div>
+
+                <a href="{{ url_for('admin.create_election') }}" class="dashboard-primary-btn">
+                    + Create Election
+                </a>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="admin-stats">
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-label">Total Voters</span>
+                        <div class="admin-stat-icon">&#128101;</div>
+                    </div>
+                    <div class="admin-stat-value">{{ voters }}</div>
+                    <div class="admin-stat-description">Registered voters</div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-label">Total Elections</span>
+                        <div class="admin-stat-icon">&#128197;</div>
+                    </div>
+                    <div class="admin-stat-value">{{ elections }}</div>
+                    <div class="admin-stat-description">All elections</div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-label">Active Elections</span>
+                        <div class="admin-stat-icon">&#9989;</div>
+                    </div>
+                    <div class="admin-stat-value">{{ active }}</div>
+                    <div class="admin-stat-description">Currently open</div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-label">Votes Cast</span>
+                        <div class="admin-stat-icon">&#128 vote;</div>
+                    </div>
+                    <div class="admin-stat-value">{{ votes }}</div>
+                    <div class="admin-stat-description">Total ballots recorded</div>
+                </div>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Frequently used administration tools</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="{{ url_for('admin.create_election') }}" class="action-card">
+                        <div class="action-icon">&#128197;</div>
+                        <div>
+                            <h3>Create Election</h3>
+                            <p>Set up a new voting event.</p>
+                        </div>
+                        <span class="action-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.create_candidate') }}" class="action-card">
+                        <div class="action-icon">&#128100;</div>
+                        <div>
+                            <h3>Add Candidate</h3>
+                            <p>Register a candidate for an election.</p>
+                        </div>
+                        <span class="action-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.voters') }}" class="action-card">
+                        <div class="action-icon">&#128101;</div>
+                        <div>
+                            <h3>Manage Voters</h3>
+                            <p>View registered voter accounts.</p>
+                        </div>
+                        <span class="action-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.results') }}" class="action-card">
+                        <div class="action-icon">&#128202;</div>
+                        <div>
+                            <h3>View Results</h3>
+                            <p>Review election voting results.</p>
+                        </div>
+                        <span class="action-arrow">&rarr;</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- MANAGEMENT OVERVIEW -->
+            <div class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Administration Overview</h2>
+                        <p>Shortcuts to important election-management areas</p>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+
+                    <a href="{{ url_for('admin.elections') }}" class="overview-card">
+                        <div class="overview-icon">&#128203;</div>
+                        <div>
+                            <h3>Election Management</h3>
+                            <p>Create elections, manage their status, and monitor voting periods.</p>
+                            <span>Manage elections &rarr;</span>
+                        </div>
+                    </a>
+
+                    <a href="{{ url_for('admin.candidates') }}" class="overview-card">
+                        <div class="overview-icon">&#127942;</div>
+                        <div>
+                            <h3>Candidate Management</h3>
+                            <p>View candidates and manage their election assignments.</p>
+                            <span>Manage candidates &rarr;</span>
+                        </div>
+                    </a>
+
+                    <a href="{{ url_for('admin.blockchain') }}" class="overview-card">
+                        <div class="overview-icon">&#9939;</div>
+                        <div>
+                            <h3>Blockchain Records</h3>
+                            <p>Inspect blockchain transaction records and vote verification.</p>
+                            <span>View blockchain &rarr;</span>
+                        </div>
+                    </a>
+
+                    <a href="{{ url_for('admin.logs') }}" class="overview-card">
+                        <div class="overview-icon">&#128221;</div>
+                        <div>
+                            <h3>Admin Activity Logs</h3>
+                            <p>Review administrative actions and system activity.</p>
+                            <span>View activity logs &rarr;</span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- ADMIN REMINDERS -->
+            <div class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Administration Checklist</h2>
+                        <p>Important steps when managing an election</p>
+                    </div>
+                </div>
+
+                <div class="checklist-card">
+                    <div class="checklist-item">
+                        <span class="checklist-number">01</span>
+                        <div>
+                            <h3>Create and configure an election</h3>
+                            <p>Set the election title, description, and voting period.</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <span class="checklist-number">02</span>
+                        <div>
+                            <h3>Add election candidates</h3>
+                            <p>Make sure candidates are assigned to the correct election.</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <span class="checklist-number">03</span>
+                        <div>
+                            <h3>Open voting</h3>
+                            <p>Verify the election configuration before allowing voters to vote.</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <span class="checklist-number">04</span>
+                        <div>
+                            <h3>Review results and records</h3>
+                            <p>Check vote totals and verify blockchain records after voting.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}
+```

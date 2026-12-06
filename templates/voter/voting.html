@@ -1,0 +1,255 @@
+
+{% extends "base.html" %}
+{% from "voter/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Cast Your Vote | AetherVote{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='voter-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='voting.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="app">
+    {{ sidebar('elections') }}
+
+    <main class="main">
+        {{ topbar('Cast Your Vote', 'Select your preferred candidate') }}
+
+        <section class="voting-page">
+
+            <div class="voting-header">
+                <div class="voting-header-icon">
+                    <div class="election-icon">
+                        <i data-lucide="vote"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="voting-label">BALLOT PAPER</span>
+                    <h1>{{ election.name }}</h1>
+                    <p>{{ election.description }}</p>
+                </div>
+
+                <div class="voting-open-badge">
+                    <span></span>
+                    Voting Open
+                </div>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-icon">
+                    <i data-lucide="triangle-alert"></i>
+                </div>
+                <div>
+                    <h3>Before you cast your vote</h3>
+                    <p>
+                        Select one candidate. Review your selection
+                        carefully. Your vote cannot be changed after submission.
+                    </p>
+                </div>
+            </div>
+
+            <div class="voting-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Select Your Candidate</h2>
+                        <p>Choose one candidate for {{ election.position }}.</p>
+                    </div>
+
+                    <span class="candidate-count">
+                        {{ candidates|length }} Candidates
+                    </span>
+                </div>
+
+                {% if error %}
+                <div class="vote-error show" role="alert">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <form
+                    id="voteForm"
+                    method="POST"
+                    action="{{ url_for('voting_page', id=election.id) }}"
+                >
+                    <div class="voting-candidate-list">
+
+                        {% for candidate in candidates %}
+                        <label class="voting-candidate">
+
+                            <input
+                                type="radio"
+                                name="candidate_id"
+                                value="{{ candidate[0] }}"
+                                required
+                            >
+
+                            <div class="candidate-avatar">
+                                {{ candidate[1][:2]|upper }}
+                            </div>
+
+                            <div class="candidate-details">
+                                <h3>{{ candidate[1] }}</h3>
+                                <p>{{ election.type }}</p>
+                                <span>{{ election.position }}</span>
+                            </div>
+
+                            <div class="radio-indicator"></div>
+                        </label>
+                        {% else %}
+                        <p>No candidates are registered for this election.</p>
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="selection-summary" id="selectionSummary">
+                        <span>Selected Candidate</span>
+                        <strong id="selectedName">No candidate selected</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="proceed-vote-btn"
+                        onclick="showVoteConfirmation()"
+                        {% if not candidates %}disabled{% endif %}
+                    >
+                        Proceed to Confirmation →
+                    </button>
+
+                    <p id="voteError" class="vote-error"
+                       role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="voting-security-note">
+                <span><i data-lucide="shield-lock"></i></span>
+                <div>
+                    <strong>Secure Voting</strong>
+                    <p>
+                        Your identity has been verified before accessing
+                        this ballot. Your ballot will be encrypted before
+                        its commitment is recorded on the blockchain.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<div class="vote-modal-overlay" id="voteModal">
+    <div class="vote-modal">
+
+        <div class="modal-icon">
+            <i data-lucide="shield-check"></i>
+        </div>
+
+        <h2>Confirm Your Vote</h2>
+
+        <p class="modal-description">
+            Are you sure you want to cast your vote for this candidate?
+        </p>
+
+        <div class="modal-candidate">
+            <span>SELECTED CANDIDATE</span>
+            <h3 id="modalCandidateName">Candidate Name</h3>
+            <p>{{ election.name }}</p>
+        </div>
+
+        <div class="modal-warning">
+            <i data-lucide="circle-alert"></i>
+            Once submitted, your vote cannot be changed.
+        </div>
+
+        <div class="modal-actions">
+            <button
+                type="button"
+                class="cancel-vote-btn"
+                onclick="closeVoteConfirmation()"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="confirm-vote-btn"
+                id="confirmVoteButton"
+                onclick="confirmVote()"
+            >
+                Confirm Vote
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const candidateInputs = document.querySelectorAll(
+    'input[name="candidate_id"]'
+);
+
+candidateInputs.forEach(input => {
+    input.addEventListener("change", function () {
+        const name = this.closest(".voting-candidate")
+            .querySelector(".candidate-details h3").textContent;
+
+        document.getElementById("selectedName").textContent = name;
+
+        const error = document.getElementById("voteError");
+        error.textContent = "";
+        error.classList.remove("show");
+    });
+});
+
+function showVoteConfirmation() {
+    const selected = document.querySelector(
+        'input[name="candidate_id"]:checked'
+    );
+
+    if (!selected) {
+        const error = document.getElementById("voteError");
+        error.textContent = "Please select a candidate first.";
+        error.classList.add("show");
+        return;
+    }
+
+    const name = selected.closest(".voting-candidate")
+        .querySelector(".candidate-details h3").textContent;
+
+    document.getElementById("modalCandidateName").textContent = name;
+    document.getElementById("voteModal").classList.add("active");
+}
+
+function closeVoteConfirmation() {
+    document.getElementById("voteModal").classList.remove("active");
+}
+
+function confirmVote() {
+    const selected = document.querySelector(
+        'input[name="candidate_id"]:checked'
+    );
+
+    if (!selected) return;
+
+    const button = document.getElementById("confirmVoteButton");
+
+    button.disabled = true;
+    button.textContent = "Submitting Vote...";
+
+    document.getElementById("voteForm").requestSubmit();
+}
+
+document.getElementById("voteModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeVoteConfirmation();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeVoteConfirmation();
+    }
+});
+</script>
+{% endblock %}

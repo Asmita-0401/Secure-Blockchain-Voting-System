@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Registration | AetherVote</title>
+
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='favicon.png') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin/register.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='typography.css') }}">
+
+</head>
+
+<body class="auth-page">
+
+    {% if admin_exists %}
+<script>
+    window.addEventListener("DOMContentLoaded", function () {
+
+        alert(
+            "Admin registration is unavailable. " +
+            "An administrator account already exists. " +
+            "Only one admin account is allowed."
+        );
+
+        window.location.replace("{{ url_for('admin.login') }}");
+
+    });
+</script>
+{% endif %}
+
+    <div class="auth-container">
+
+        <div class="register-header">
+            <div class="brand">
+                <div class="brand-mark">
+                    <span>A</span>
+                </div>
+
+                <div class="brand-name">
+                    Aether<span>Vote</span>
+                </div>
+            </div>
+
+            <h1>Create Admin Account</h1>
+            <p>Set up your administrator access to AetherVote.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="form-alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+                <div class="form-group">
+                    <label>First name</label>
+                    <input type="text" name="first_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Last name</label>
+                    <input type="text" name="last_name" required>
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label>Student ID</label>
+                <input type="text" name="student_id" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Email address</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Password</label>
+                <input type="password" name="password" minlength="8" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Confirm password</label>
+                <input type="password" name="confirm_password" minlength="8" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Admin setup key</label>
+                <input type="password" name="setup_key" required>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" name="terms" required>
+                <span>I agree to the <a href="#">terms of service</a></span>
+            </div>
+
+            <button type="submit" class="primary-btn">Create Admin Account</button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{{ url_for('admin.login') }}">Admin Login</a>
+        </p>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

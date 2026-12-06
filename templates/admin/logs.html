@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Activity Logs{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/logs.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('logs') }}
+
+    <main class="main">
+
+        {{ topbar('Admin Activity Logs', 'View administrator activity log') }}
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h2>View administrator activity history.</h2>
+                </div>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Admin</th>
+                        <th>Action</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.email }}</td>
+                        <td>{{ log.action }}</td>
+                        <td>{{ log.created_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No activity recorded.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}

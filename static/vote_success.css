@@ -1,0 +1,368 @@
+
+/* =========================================
+   AETHERVOTE - VOTE SUCCESS PAGE
+   Matches shared voter dashboard theme
+========================================= */
+
+@import url("typography.css");
+
+/* =========================================
+   MAIN SUCCESS PAGE
+========================================= */
+
+.vote-success-page {
+    width: 100%;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    color: var(--text, #f5f7fb);
+}
+
+/* =========================================
+   SUCCESS CARD
+========================================= */
+
+.success-card {
+    width: 100%;
+    max-width: 620px;
+    padding: 38px 36px;
+    border: 1px solid var(--border, #222b3c);
+    border-radius: 16px;
+    background: var(--panel, #0e1320);
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================
+   SUCCESS ICON
+========================================= */
+
+.success-icon {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    border: 1px solid rgba(54, 211, 153, 0.3);
+    border-radius: 50%;
+    background: rgba(54, 211, 153, 0.09);
+}
+
+.success-icon span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--success, #36d399);
+}
+
+.success-icon svg {
+    width: 39px;
+    height: 39px;
+    stroke-width: 1.8;
+}
+
+/* =========================================
+   SUCCESS HEADING
+========================================= */
+
+.success-label {
+    display: inline-block;
+    color: var(--success, #36d399);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.success-card h1 {
+    margin: 13px 0 12px;
+    color: var(--text, #f5f7fb);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.success-description {
+    max-width: 430px;
+    margin: 0 auto 26px;
+    color: var(--muted, #7f899c);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ELECTION DETAILS
+========================================= */
+
+.success-details {
+    padding: 16px 19px;
+    margin-bottom: 17px;
+    border: 1px solid var(--border, #222b3c);
+    border-radius: 11px;
+    background: var(--panel-light, #111827);
+    text-align: left;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border, #222b3c);
+}
+
+.detail-row:first-child {
+    padding-top: 5px;
+}
+
+.detail-row:last-child {
+    padding-bottom: 5px;
+    border-bottom: none;
+}
+
+.detail-row span {
+    color: var(--muted, #7f899c);
+    font-size: 12px;
+}
+
+.detail-row strong {
+    max-width: 65%;
+    color: #e7ecf7;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.detail-row strong svg {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: -2px;
+}
+
+.status-completed {
+    color: var(--success, #36d399) !important;
+}
+
+/* =========================================
+   BLOCKCHAIN TRANSACTION DETAILS
+========================================= */
+
+.blockchain-details {
+    padding: 17px 19px;
+    margin-bottom: 17px;
+    border: 1px solid rgba(82, 110, 255, 0.22);
+    border-radius: 11px;
+    background: rgba(82, 110, 255, 0.055);
+    text-align: left;
+}
+
+.blockchain-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    color: var(--text, #f5f7fb);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.blockchain-heading svg {
+    width: 17px;
+    height: 17px;
+    color: var(--primary-light, #7188ff);
+}
+
+.transaction-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted, #7f899c);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.transaction-hash {
+    padding: 12px;
+    border: 1px solid var(--border, #222b3c);
+    border-radius: 8px;
+    background: #090e18;
+    color: #aabaff;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    user-select: all;
+}
+
+.blockchain-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    color: var(--success, #36d399);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.blockchain-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--success, #36d399);
+    box-shadow: 0 0 8px rgba(54, 211, 153, 0.4);
+}
+
+/* =========================================
+   SECURITY MESSAGE
+========================================= */
+
+.success-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 15px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(82, 110, 255, 0.17);
+    border-radius: 10px;
+    background: rgba(82, 110, 255, 0.055);
+    text-align: left;
+}
+
+.success-security > span {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-light, #7188ff);
+}
+
+.success-security > span svg {
+    width: 19px;
+    height: 19px;
+}
+
+.success-security p {
+    margin: 0;
+    color: #aab6ca;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   DASHBOARD BUTTON
+========================================= */
+
+.dashboard-btn {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--primary, #526eff);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.dashboard-btn:hover {
+    background: var(--primary-light, #7188ff);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(82, 110, 255, 0.2);
+}
+
+.dashboard-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.success-footer {
+    margin: 21px 0 0;
+    color: var(--muted, #7f899c);
+    font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 750px) {
+
+    .vote-success-page {
+        min-height: 70vh;
+        padding: 25px 18px;
+    }
+
+    .success-card {
+        max-width: 560px;
+        padding: 32px 27px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .vote-success-page {
+        padding: 20px 12px;
+    }
+
+    .success-card {
+        padding: 27px 18px;
+        border-radius: 13px;
+    }
+
+    .success-icon {
+        width: 68px;
+        height: 68px;
+    }
+
+    .success-icon svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .success-card h1 {
+        font-size: 21px;
+    }
+
+    .success-description {
+        font-size: 12px;
+    }
+
+    .success-details,
+    .blockchain-details {
+        padding: 14px;
+    }
+
+    .detail-row {
+        gap: 10px;
+    }
+
+    .detail-row span,
+    .detail-row strong {
+        font-size: 11px;
+    }
+
+    .transaction-hash {
+        font-size: 10px;
+    }
+
+}

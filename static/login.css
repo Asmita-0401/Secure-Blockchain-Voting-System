@@ -1,0 +1,298 @@
+/* Shared AetherVote typography: loaded before page rules; common overrides use !important. */
+@import url("typography.css");
+
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 650px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: rgba(14, 19, 32, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 26px;
+    overflow: hidden;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.auth-info {
+    position: relative;
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(67, 97, 238, 0.25), transparent 35%),
+        radial-gradient(circle at 80% 75%, rgba(114, 9, 183, 0.20), transparent 35%),
+        #0b1020;
+}
+
+.info-content {
+    margin-top: 80px;
+}
+
+.info-content h1 {
+    font-size: 46px;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    max-width: 430px;
+}
+
+.info-content h1 span {
+    color: #6f8cff;
+}
+
+.info-content p {
+    margin-top: 22px;
+    color: #9da6ba;
+    line-height: 1.7;
+    max-width: 420px;
+}
+
+.security-items {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.security-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c9cfdd;
+    font-size: 14px;
+}
+
+.security-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: rgba(67, 97, 238, 0.12);
+    color: #7c94ff;
+}
+
+.info-footer {
+    color: #626b7d;
+    font-size: 12px;
+}
+
+.auth-form-section {
+    padding: 55px;
+    display: flex;
+    align-items: center;
+    background: rgba(10, 14, 24, 0.75);
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+}
+
+.form-header {
+    margin-bottom: 34px;
+}
+
+.form-header h2 {
+    font-size: 29px;
+    letter-spacing: -0.8px;
+}
+
+.form-header p {
+    margin-top: 9px;
+    color: #7f899c;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #cbd1dd;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 50px;
+    padding: 0 45px 0 15px;
+
+    background: #111827;
+    border: 1px solid #252d3d;
+    border-radius: 11px;
+
+    color: #ffffff;
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #566075;
+}
+
+.input-wrapper input:focus {
+    border-color: #526eff;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.10);
+}
+
+.input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #59647a;
+}
+
+.password-toggle {
+    cursor: pointer;
+    user-select: none;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 25px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #7f899c;
+}
+
+.remember input {
+    accent-color: #526eff;
+}
+
+.forgot {
+    color: #7188ff;
+}
+
+.primary-btn {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(135deg, #4361ee, #5a4ff3);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow: 0 12px 25px rgba(67, 97, 238, 0.22);
+    transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 15px 30px rgba(67, 97, 238, 0.3);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 27px;
+    color: #687287;
+    font-size: 13px;
+}
+
+.auth-switch a {
+    color: #7188ff;
+    font-weight: 600;
+}
+
+.demo-note {
+    margin-top: 25px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(67, 97, 238, 0.06);
+    border: 1px solid rgba(67, 97, 238, 0.12);
+    color: #69748a;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.form-alert {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 99, 71, 0.08);
+    border: 1px solid rgba(255, 99, 71, 0.3);
+    color: #ff9d8a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.role-selector {
+    display: flex;
+    gap: 10px;
+    padding: 5px;
+    margin: 25px 0;
+    background: #111827;
+    border: 1px solid #263248;
+    border-radius: 12px;
+}
+
+.role-tab {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #8b9bb5;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.role-tab.active {
+    background: linear-gradient(120deg, #4562ed, #5948ef);
+    color: white;
+}
+
+@media (max-width: 800px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .auth-info {
+        display: none;
+    }
+
+    .auth-form-section {
+        min-height: 650px;
+        padding: 35px 25px;
+    }
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+node_modules/
+.env
+*.log
+
+face_data/
+face_data_legacy/
+blockchain/ballot_encryption.key
+blockchain/voter_nullifier.key

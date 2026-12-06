@@ -1,0 +1,357 @@
+{% extends "base.html" %}
+
+{% from "voter/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Dashboard | AetherVote{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='voter-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+{{ sidebar('dashboard') }}  
+
+<main class="main">  
+
+    {{ topbar('Dashboard', 'Your secure voting overview') }}  
+
+
+    <section class="content">  
+
+        <div class="welcome">  
+
+            <div>  
+
+                <h1>  
+                    Welcome back, <span>{{voter.first_name}} {{voter.last_name}}</span>   
+                </h1>  
+
+                <p>  
+                    Here's what's happening with your elections.  
+                </p>  
+
+            </div>  
+
+
+            <div class="verification-status{{ '' if voter.identity_verified else ' pending' }}">
+
+                <span class="status-dot"></span>
+
+                {{ 'Identity verified' if voter.identity_verified else 'Verification pending' }}
+
+            </div>  
+
+        </div>  
+
+
+        <!-- STAT CARDS -->  
+
+        <div class="stats">  
+
+
+            <div class="stat-card">  
+
+                <div class="stat-top">  
+
+                    <span class="stat-label">  
+                        Active Elections  
+                    </span>  
+
+                    <div class="stat-icon">  
+                        ◈  
+                    </div>  
+
+                </div>  
+
+                <div class="stat-value">  
+                    {{ stats.active|length }}  
+                </div>  
+
+                <div class="stat-description">  
+                    Currently open for voting  
+                </div>  
+
+            </div>  
+
+
+            <div class="stat-card">  
+
+                <div class="stat-top">  
+
+                    <span class="stat-label">  
+                        My Voting Status  
+                    </span>  
+
+                    <div class="stat-icon">  
+                        ✓  
+                    </div>  
+
+                </div>  
+
+                <div class="stat-value">  
+                    {{ 'Voted' if stats.participated else 'Ready' }}  
+                </div>  
+
+                <div class="stat-description">  
+                    {{ (stats.participated ~ ' election(s) completed') if stats.participated else 'You haven''t voted yet' }}  
+                </div>  
+
+            </div>  
+
+
+            <div class="stat-card">  
+
+                <div class="stat-top">  
+
+                    <span class="stat-label">  
+                        Verification  
+                    </span>  
+
+                    <div class="stat-icon">  
+                        ◉  
+                    </div>  
+
+                </div>  
+
+                <div class="stat-value">  
+                    {{ 'Verified' if voter.identity_verified else 'Pending' }}  
+                </div>  
+
+                <div class="stat-description">  
+                    {{ 'Identity verification complete' if voter.identity_verified else 'Verification still required' }}  
+                </div>  
+
+            </div>  
+
+
+        </div>  
+
+
+        <!-- MAIN GRID -->  
+
+        <div class="dashboard-grid">  
+
+
+            <!-- ACTIVE ELECTION -->
+            {% if current_election %}
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-title">
+                            Active Election
+                        </div>
+
+                        <div class="card-subtitle">
+                            Elections currently available to you
+                        </div>
+
+                    </div>
+
+                    <a href="{{ url_for('election') }}" class="view-link">
+                        View all &rarr;
+                    </a>
+
+                </div>
+
+
+                <div class="election">
+
+                    <div class="election-top">
+
+                        <div class="election-info">
+
+                            <div class="election-icon">
+                                {{ current_election.icon }}
+                            </div>
+
+                            <div>
+
+                                <div class="election-name">
+                                    {{ current_election.name }}
+                                </div>
+
+                                <div class="election-type">
+                                    {{ current_election.type }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="open-badge">
+                            Voting Open
+                        </div>
+
+                    </div>
+
+
+                    <div class="election-details">
+
+                        <div class="detail">
+                            <span>Voting started</span>
+                            <strong>{{ current_election.starts_display }}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Voting ends</span>
+                            <strong>{{ current_election.ends_display }}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Your status</span>
+                            <strong>Not voted</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="election-action">
+
+                        <a href="{{ url_for('election_details', id=current_election.id) }}">
+                            <button class="primary-btn">
+                                View Election
+                            </button>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+            <!-- RECENT ACTIVITY -->  
+
+            <div class="card">  
+
+                <div class="card-header">  
+
+                    <div>  
+
+                        <div class="card-title">  
+                            Recent Activity  
+                        </div>  
+
+                        <div class="card-subtitle">  
+                            Your account activity  
+                        </div>  
+
+                    </div>  
+
+                </div>  
+
+
+                <div class="activity-list">  
+
+
+                    <div class="activity-item">  
+
+                        <div class="activity-icon">  
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-check preview-icon"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></svg>  
+                        </div>  
+
+                        <div class="activity-text">  
+
+                            <strong>
+                            {{ 'Identity verified' if voter.identity_verified else 'Verification pending' }}
+                            </strong>
+                            <span>
+                            {{ 'Confirmed on your account' if voter.identity_verified else 'Complete face verification to vote' }}
+                            </span>  
+
+                        </div>  
+
+                    </div>  
+
+
+                    <div class="activity-item">  
+
+                        <div class="activity-icon">  
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user preview-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>  
+                        </div>  
+
+                        <div class="activity-text">  
+
+                            <strong>  
+                                Account created  
+                            </strong>  
+
+                            <span>  
+                                {{ voter.created_display }}</span>  
+
+                        </div>  
+
+                    </div>  
+
+
+                    <div class="activity-item">  
+
+                        <div class="activity-icon">  
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock preview-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>  
+                        </div>  
+
+                        <div class="activity-text">  
+
+                            <strong>  
+                                Secure login  
+                            </strong>  
+
+                            <span>  
+                                {{ login_display or 'Earlier' }}</span>  
+
+                        </div>  
+
+                    </div>  
+
+
+                </div>  
+
+            </div>  
+
+
+        </div>  
+
+
+        <!-- SECURITY INFORMATION -->  
+
+        <div class="security-card">  
+
+            <div class="security-content">  
+
+                <div class="security-shield">  
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-keyhole preview-icon"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>  
+                </div>  
+
+                <div>  
+
+                    <h3>  
+                        Your vote is protected  
+                    </h3>  
+
+                    <p>  
+                        AetherVote uses secure authentication,  
+                        identity verification and blockchain-backed  
+                        verification to protect the integrity of  
+                        your vote.  
+                    </p>  
+
+                </div>  
+
+            </div>  
+
+        </div>  
+
+
+    </section>  
+
+</main>
+
+</div>  {% endblock %}

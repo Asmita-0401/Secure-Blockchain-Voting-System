@@ -1,0 +1,75 @@
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Election Management{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/elections.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('elections') }}
+
+    <main class="main">
+
+{{ topbar('Election Management', 'Create and manage elections') }}
+
+        <section class="content">
+
+            <form method="POST" action="{{ url_for('admin.sync_blockchain') }}">
+                <button type="submit" class="sync-blockchain-btn">
+                    Sync Elections to Blockchain
+                </button>
+            </form>
+
+            <div class="page-header">
+                
+                <a class="button" href="{{ url_for('admin.create_election') }}">Create Election</a>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Election</th>
+                        <th>Position</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for election in elections %}
+                    <tr>
+                        <td>{{ election.name }}</td>
+                        <td>{{ election.position }}</td>
+                        <td>{{ election.starts_at }}</td>
+                        <td>{{ election.ends_at }}</td>
+                        <td>{{ election.status }}</td>
+
+                        <td>
+                            <form method="POST" action="{{ url_for('admin.update_election_status', election_id=election.id) }}" style="display: inline;">
+                                <select name="status" style="padding: 6px 10px; background: #111827; border: 1px solid #252d3d; border-radius: 6px; color: #fff; font-size: 12px;">
+                                    <option value="upcoming" {% if election.status == 'upcoming' %}selected{% endif %}>Upcoming</option>
+                                    <option value="active" {% if election.status == 'active' %}selected{% endif %}>Active</option>
+                                    <option value="closed" {% if election.status == 'closed' %}selected{% endif %}>Closed</option>
+                                </select>
+                                <button type="submit" style="margin-left: 6px; padding: 6px 12px;">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}

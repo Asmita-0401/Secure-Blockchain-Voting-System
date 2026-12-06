@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Create Election{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/election_form.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('elections') }}
+
+    <main class="main">
+
+        {{ topbar('Create Election', 'Create a new election') }}
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h1>Create Election</h1>
+                    <p>Set up a new election.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="admin-form" style="max-width: 600px;">
+
+                <label>Election Name</label>
+                <input name="name" required>
+
+                <label>Election Type</label>
+                <input name="type" required>
+
+                <label>Position</label>
+                <input name="position" required>
+
+                <label>Description</label>
+                <textarea name="description"></textarea>
+
+                <label>Start Date</label>
+                <input type="date" name="starts_at" required>
+
+                <label>End Date</label>
+                <input type="date" name="ends_at" required>
+
+                <button type="submit">Create Election</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}

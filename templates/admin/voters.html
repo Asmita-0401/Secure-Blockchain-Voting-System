@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Voter Management{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/voters.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('voters') }}
+
+    <main class="main">
+
+{{ topbar('Voter Management', 'Manage registered voters') }}
+
+        <section class="content">
+
+            <div class="page-header">
+            
+            </div>
+
+            <form method="GET" class="admin-form" style="max-width: 500px; margin-bottom: 25px;">
+                <label>Search voters</label>
+                <input type="search" name="search" placeholder="Search voters..." value="{{ search }}">
+                <button type="submit">Search</button>
+            </form>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Student ID</th>
+                        <th>Email</th>
+                        <th>Verified</th>
+                        <th>Registered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for voter in voters %}
+                    <tr>
+                        <td>{{ voter.id }}</td>
+                        <td>{{ voter.first_name }} {{ voter.last_name }}</td>
+                        <td>{{ voter.student_id }}</td>
+                        <td>{{ voter.email }}</td>
+                        <td>{{ "Yes" if voter.identity_verified else "No" }}</td>
+                        <td>{{ voter.created_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">No voters found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}

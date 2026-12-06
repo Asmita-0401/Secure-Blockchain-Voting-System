@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block title %}Login | AetherVote{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-container">
+
+        <section class="auth-info">
+
+            <div>
+
+                <div class="brand">
+                    <div class="brand-mark">
+                        <span>A</span>
+                    </div>
+
+                    <div class="brand-name">
+                        Aether<span>Vote</span>
+                    </div>
+                </div>
+
+                <div class="info-content">
+
+                    <h1>
+                        Your voice.
+                        <span>Securely recorded.</span>
+                    </h1>
+
+                    <p>
+                        A secure digital voting platform designed
+                        for transparent and trustworthy elections.
+                    </p>
+
+                    <div class="security-items">
+
+                        <div class="security-item">
+                            <div class="security-icon"><i data-lucide="shield-check"></i></div>
+                            Secure authentication
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-icon"><i data-lucide="badge-check"></i></div>
+                            Identity verification
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-icon"><i data-lucide="blocks"></i></div>
+                            Blockchain-backed verification
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="info-footer">
+                © 2026 AetherVote · Secure Digital Voting
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+
+        <section class="auth-form-section">
+
+            <div class="auth-form">
+
+    {% if error %}
+        <div class="form-alert">{{ error }}</div>
+    {% endif %}
+
+    <div class="form-header">
+        <h2>Welcome back</h2>
+        <p id="login-subtitle">Sign in to access your voter dashboard.</p>
+    </div>
+
+    <!-- VOTER / ADMIN SELECTOR -->
+    <div class="role-selector">
+        <button type="button"
+                id="voter-tab"
+                class="role-tab active"
+                onclick="selectRole('voter')">
+            Voter
+        </button>
+
+        <button type="button"
+                id="admin-tab"
+                class="role-tab"
+                onclick="selectRole('admin')">
+            Admin
+        </button>
+    </div>
+
+    <!-- VOTER LOGIN -->
+    <form id="voter-form"
+          method="POST"
+          action="{{ url_for('login') }}">
+
+        <div class="form-group">
+            <label for="voter-email">Email address</label>
+            <div class="input-wrapper">
+                <input type="email"
+                       id="voter-email"
+                       name="email"
+                       placeholder="you@example.com"
+                       required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="voter-password">Password</label>
+            <div class="input-wrapper">
+                <input type="password"
+                       id="voter-password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+        </div>
+
+        <div class="form-options">
+            <label class="remember">
+                <input type="checkbox"
+                       name="remember_me"
+                       value="yes">
+                Remember me
+            </label>
+
+            <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Sign in
+        </button>
+
+        <div class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create account</a>
+        </div>
+
+    </form>
+
+    <!-- ADMIN LOGIN -->
+    <form id="admin-form"
+          method="POST"
+          action="{{ url_for('admin.login') }}"
+          style="display:none;">
+
+        <div class="form-group">
+            <label for="admin-email">Email address</label>
+            <div class="input-wrapper">
+                <input type="email"
+                       id="admin-email"
+                       name="email"
+                       placeholder="admin@example.com"
+                       disabled
+                       required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="admin-password">Password</label>
+            <div class="input-wrapper">
+                <input type="password"
+                       id="admin-password"
+                       name="password"
+                       placeholder="Enter admin password"
+                       disabled
+                       required>
+            </div>
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Login
+        </button>
+
+        <div class="auth-switch">
+            Need an administrator account?
+            <a href="/admin/register">Create admin account</a>
+        </div>
+
+    </form>
+
+    <div class="demo-note">
+        Your credentials are securely hashed and never shared.
+    </div>
+
+</div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+
+    password.type =
+        password.type === "password"
+            ? "text"
+            : "password";
+}
+
+function selectRole(role) {
+
+    const voterForm = document.getElementById("voter-form");
+    const adminForm = document.getElementById("admin-form");
+
+    const voterTab = document.getElementById("voter-tab");
+    const adminTab = document.getElementById("admin-tab");
+
+    const subtitle = document.getElementById("login-subtitle");
+
+    if (role === "admin") {
+
+        voterForm.style.display = "none";
+        adminForm.style.display = "block";
+
+        voterForm.querySelectorAll("input").forEach(input => {
+            input.disabled = true;
+        });
+
+        adminForm.querySelectorAll("input").forEach(input => {
+            input.disabled = false;
+        });
+
+        voterTab.classList.remove("active");
+        adminTab.classList.add("active");
+
+        subtitle.textContent = "Sign in to access the admin dashboard.";
+
+    } else {
+
+        adminForm.style.display = "none";
+        voterForm.style.display = "block";
+
+        adminForm.querySelectorAll("input").forEach(input => {
+            input.disabled = true;
+        });
+
+        voterForm.querySelectorAll("input").forEach(input => {
+            input.disabled = false;
+        });
+
+        adminTab.classList.remove("active");
+        voterTab.classList.add("active");
+
+        subtitle.textContent = "Sign in to access your voter dashboard.";
+    }
+}
+
+</script>
+
+{% endblock %}

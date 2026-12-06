@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Blockchain Records{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/blockchain.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('blockchain') }}
+
+    <main class="main">
+
+        {{ topbar('Blockchain Records', 'View blockchain transaction records') }}
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h2>View recorded blockchain transactions.</h2>
+                </div>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Election ID</th>
+                        <th>Transaction Hash</th>
+                        <th>Recorded At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tx in transactions %}
+                    <tr>
+                        <td>{{ tx.election_id }}</td>
+                        <td>{{ tx.transaction_hash }}</td>
+                        <td>{{ tx.created_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No blockchain records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}

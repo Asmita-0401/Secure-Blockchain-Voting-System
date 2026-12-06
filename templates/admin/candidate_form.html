@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Add Candidate{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/candidate_form.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('candidates') }}
+
+    <main class="main">
+
+        {{ topbar('Add Candidate', 'Create a new candidate') }}
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h1>Add Candidate</h1>
+                    <p>Add a new candidate to an election.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="admin-form" style="max-width: 600px;">
+
+                <label>Candidate Name</label>
+                <input name="name" required>
+
+                <label>Election</label>
+                <select name="election_id" required>
+                    {% for election in elections %}
+                    <option value="{{ election.id }}">{{ election.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Description</label>
+                <textarea name="description"></textarea>
+
+                <button type="submit">Add Candidate</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}

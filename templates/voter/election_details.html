@@ -1,0 +1,344 @@
+{% extends "base.html" %}
+
+{% from "voter/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Election Details | AetherVote{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='voter-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='election-details.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('elections') }}
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        {{ topbar('Election Details', 'Review the election before voting') }}
+
+
+        <!-- CONTENT -->
+        <section class="election-details-page">
+
+            <!-- ELECTION HEADER -->
+            <div class="election-header">
+
+                <div class="header-content">
+
+                    <div class="header-left">
+
+                        <div class="election-icon-large">
+                            <div class="election-icon">
+                                    {% if 'Student Council' in election.name %}
+                                        <i data-lucide="users"></i>
+                                    {% elif 'Department Representative' in election.name  %}
+                                        <i data-lucide="graduation-cap"></i>
+                                    {% elif 'Academic Committee' in election.name  %}
+                                        <i data-lucide="book-open-check"></i>
+                                    {% else %}
+                                        <i data-lucide="vote"></i>
+                                    {% endif %}
+                                </div>
+
+                        </div>
+
+                        <div>
+
+                            <h1>
+                                {{ election.name }}
+                            </h1>
+
+                            <p>
+                                {{ election.description }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="active-badge">
+
+                        <span class="active-dot"></span>
+
+                        {{ 'Voting Open' if election.status == 'active' else ('Upcoming' if election.status == 'upcoming' else 'Voting Closed') }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="election-meta">
+
+                    <div class="meta-card">
+
+                        <span class="meta-label">
+                            Election Type
+                        </span>
+
+                        <span class="meta-value">
+                            {{ election.type }}
+                        </span>
+
+                    </div>
+
+                    <div class="meta-card">
+
+                        <span class="meta-label">
+                            Voting Period
+                        </span>
+
+                        <span class="meta-value">
+                            {{ election.period_display }}
+                        </span>
+
+                    </div>
+
+                    <div class="meta-card">
+
+                        <span class="meta-label">
+                            Your Status
+                        </span>
+
+                        <span class="meta-value">
+                            {{ 'Voted' if has_voted else 'Not Voted' }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAIN GRID -->
+            <div class="details-grid">
+
+
+                <!-- CANDIDATES -->
+                <div class="section-card">
+
+                    <h2>Candidates</h2>
+
+                    <div class="section-subtitle">
+                        Review the candidates before proceeding to vote.
+                    </div>
+
+
+                    <div class="candidate-list">
+
+
+                        <div class="candidate">
+
+                            <div class="candidate-avatar">
+                                TP
+                            </div>
+
+                            <div class="candidate-info">
+
+                                <h3>
+                                    Tina Patel
+                                </h3>
+
+                                <p>
+                                    computer science & technology
+                                </p>
+
+                            </div>
+
+                            <div class="candidate-position">{{ election.position }}</div>
+
+                        </div>
+
+
+                        <div class="candidate">
+
+                            <div class="candidate-avatar">
+                                MS
+                            </div>
+
+                            <div class="candidate-info">
+
+                                <h3>
+                                    Mitali Sharma
+                                </h3>
+
+                                <p>
+                                    ENTC
+                                </p>
+
+                            </div>
+
+                            <div class="candidate-position">{{ election.position }}</div>
+
+                        </div>
+
+
+                        <div class="candidate">
+
+                            <div class="candidate-avatar">
+                                NS
+                            </div>
+
+                            <div class="candidate-info">
+
+                                <h3>
+                                    Neha Sharma
+                                </h3>
+
+                                <p>
+                                    Computer Engineering
+                                </p>
+
+                            </div>
+
+                            <div class="candidate-position">{{ election.position }}</div>
+
+                        </div>
+
+
+                        <div class="candidate">
+
+                            <div class="candidate-avatar">
+                                RK
+                            </div>
+
+                            <div class="candidate-info">
+
+                                <h3>
+                                    Rohan Karpe
+                                </h3>
+
+                                <p>
+                                    Mechanical Engineer
+                                </p>
+
+                            </div>
+
+                            <div class="candidate-position">{{ election.position }}</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ELECTION INFORMATION -->
+                <div class="section-card">
+
+                    <h2>Election Information</h2>
+
+                    <div class="section-subtitle">
+                        Important details about this election.
+                    </div>
+
+
+                    <div class="info-list">
+
+                        <div class="info-row">
+                            <span>Election</span>
+                            <span>{{ election.name }}</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Position</span>
+                            <span>{{ election.position }}</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Start Date</span>
+                            <span>{{ election.starts_display }}</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span>End Date</span>
+                            <span>{{ election.ends_display }}</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Voting Method</span>
+                            <span>Online</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Verification</span>
+                            <span>Face Verification</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- VOTE STATUS -->
+                    <div class="vote-status">
+
+                        <div class="vote-status-title">
+                            ● {{ 'Your vote has been recorded' if has_voted else 'You have not voted yet' }}
+                        </div>
+
+                        <p>
+                            {% if has_voted %}
+                            Your vote was recorded securely for this
+                            election. It can no longer be changed.
+                            {% else %}
+                            You can cast your vote once during the active
+                            election period.
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+
+                    <!-- CONTINUE -->
+                    {% if not has_voted %}
+                    <a
+                        href="{{ url_for('face_voting_verification', id=election.id) }}"
+                        class="continue-btn"
+                    >
+                        Proceed to Verification →
+                    </a>
+                    {% endif %}
+
+
+                    <!-- SECURITY -->
+                    <div class="security-note">
+
+                        <div class="security-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-keyhole preview-icon"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Your vote is secure
+                            </strong>
+
+                            <p>
+                                Your identity will be verified before voting.
+                                The vote will be securely recorded and protected
+                                against unauthorized modification.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="/voter/elections" class="back-link">
+                <i data-lucide="arrow-left "></i>Back to Elections
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

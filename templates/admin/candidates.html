@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Candidate Management{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/candidates.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('candidates') }}
+
+    <main class="main">
+
+{{ topbar('Candidate Management', 'Manage election candidates') }}
+        <section class="content">
+
+            <div class="page-header">
+                <a class="button" href="{{ url_for('admin.create_candidate') }}">Add Candidate</a>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Election</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for candidate in candidates %}
+                    <tr>
+                        <td>{{ candidate.name }}</td>
+                        <td>{{ candidate.election_name }}</td>
+                        <td>{{ candidate.description }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No candidates available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}

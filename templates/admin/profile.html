@@ -1,0 +1,156 @@
+```html
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('profile') }}
+
+    <main class="main">
+
+        {{ topbar('My Profile', 'Manage your administrator account') }}
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h2>View and update your administrator information.</h2>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="profile-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <div class="profile-layout">
+
+                <!-- PROFILE CARD -->
+                <div class="profile-card">
+
+                    <div class="profile-avatar">
+                        {{ admin.first_name[0]|upper }}{{ admin.last_name[0]|upper }}
+                    </div>
+
+                    <h2>{{ admin.first_name }} {{ admin.last_name }}</h2>
+                    <p class="profile-email">{{ admin.email }}</p>
+
+                    <span class="role-badge">Administrator</span>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="profile-info">
+                        <span>Student ID</span>
+                        <strong>{{ admin.student_id }}</strong>
+                    </div>
+
+                    <div class="profile-info">
+                        <span>Account Type</span>
+                        <strong>Admin</strong>
+                    </div>
+
+                </div>
+
+                <!-- EDIT PROFILE -->
+                <div class="profile-form-card">
+
+                    <div class="profile-card-heading">
+                        <h2>Personal Information</h2>
+                        <p>Update your administrator account details.</p>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('admin.profile') }}">
+
+                        <div class="profile-form-grid">
+
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" name="first_name"
+                                       value="{{ admin.first_name }}" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" name="last_name"
+                                       value="{{ admin.last_name }}" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" name="email"
+                                       value="{{ admin.email }}" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Student ID</label>
+                                <input type="text" value="{{ admin.student_id }}" disabled>
+                                <small>Contact the system owner if this needs to change.</small>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="profile-save-btn">
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                    <div class="profile-divider"></div>
+
+                    <!-- CHANGE PASSWORD -->
+                    <div class="profile-card-heading">
+                        <h2>Change Password</h2>
+                        <p>Choose a strong password to protect your account.</p>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('admin.change_password') }}">
+
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" name="current_password"
+                                   autocomplete="current-password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" name="new_password"
+                                   autocomplete="new-password" minlength="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" name="confirm_password"
+                                   autocomplete="new-password" minlength="8" required>
+                        </div>
+
+                        <button type="submit" class="profile-save-btn">
+                            Update Password
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
+```

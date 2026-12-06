@@ -1,0 +1,191 @@
+
+{% extends "base.html" %}
+
+{% block title %}Face Verification | AetherVote{% endblock %}
+
+{% block styles %}
+<style>
+.face-page {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+}
+.face-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 28px;
+    border-radius: 18px;
+    background: #0e1320;
+    color: #f5f7ff;
+    text-align: center;
+    border: 1px solid #252c40;
+}
+.face-card p {
+    color: #aab3c8;
+    line-height: 1.6;
+}
+#camera {
+    width: 100%;
+    max-height: 360px;
+    background: #050811;
+    border-radius: 12px;
+    margin: 16px 0;
+    object-fit: cover;
+}
+.primary-btn {
+    width: 100%;
+    padding: 13px;
+    background: #526eff;
+    color: white;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.primary-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+.form-alert {
+    background: #421c2b;
+    color: #ffc5d2;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+#status {
+    font-size: 14px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="face-page">
+    <div class="face-card">
+
+        {% if verification_type == "voting" %}
+            <h1>Verify Before Voting</h1>
+            <p>
+                Verify your registered face to proceed with voting.
+                Position your face in the camera and capture a sample.
+            </p>
+        {% else %}
+            <h1>Face Verification</h1>
+            <p>
+                Verify your identity to access your AetherVote dashboard.
+                Position your face in the camera and capture a sample.
+            </p>
+        {% endif %}
+
+        {% if error %}
+        <div class="form-alert">{{ error }}</div>
+        {% endif %}
+
+        <video id="camera" autoplay playsinline muted></video>
+
+        <p id="status">Starting camera...</p>
+
+        <form method="POST" id="verifyForm">
+
+            <input type="hidden" name="face_image" id="faceImage">
+
+            {% if verification_type == "voting" %}
+                <input type="hidden" name="election_id"
+                       value="{{ election_id }}">
+            {% endif %}
+
+            <button class="primary-btn" type="button" id="captureBtn">
+                Capture Face
+            </button>
+
+            <button class="primary-btn" type="submit"
+                    id="verifyBtn" hidden disabled>
+                Verify Identity
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<script>
+const video = document.getElementById("camera");
+const statusText = document.getElementById("status");
+const captureBtn = document.getElementById("captureBtn");
+const verifyBtn = document.getElementById("verifyBtn");
+const faceImage = document.getElementById("faceImage");
+
+let stream = null;
+
+async function startCamera() {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: 640, height: 480 },
+            audio: false
+        });
+
+        video.srcObject = stream;
+
+        statusText.textContent =
+            "Camera ready. Look directly at the camera.";
+
+    } catch (error) {
+        statusText.textContent =
+            "Camera unavailable. Allow camera access and reload.";
+
+        captureBtn.disabled = true;
+    }
+}
+
+captureBtn.addEventListener("click", () => {
+
+    if (!stream || !video.videoWidth) {
+        statusText.textContent =
+            "Camera is not ready. Please wait and try again.";
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext("2d");
+
+    context.drawImage(
+        video, 0, 0, canvas.width, canvas.height
+    );
+
+    faceImage.value = canvas.toDataURL("image/jpeg", 0.85);
+
+    captureBtn.hidden = true;
+    verifyBtn.hidden = false;
+    verifyBtn.disabled = false;
+
+    statusText.textContent =
+        "Face captured. Click Verify Identity to continue.";
+});
+
+document.getElementById("verifyForm").addEventListener("submit", () => {
+
+    verifyBtn.disabled = true;
+
+    statusText.textContent = "Checking your face...";
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+});
+
+window.addEventListener("beforeunload", () => {
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+
+});
+
+startCamera();
+</script>
+{% endblock %}

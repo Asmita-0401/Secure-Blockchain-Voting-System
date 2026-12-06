@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Face Registration | AetherVote{% endblock %}
+
+{% block styles %}
+<style>
+.face-page {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+}
+.face-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 28px;
+    border-radius: 18px;
+    background: #0e1320;
+    color: #f5f7ff;
+    text-align: center;
+    border: 1px solid #252c40;
+}
+.face-card p { color: #aab3c8; line-height: 1.6; }
+#camera {
+    width: 100%;
+    max-height: 360px;
+    background: #050811;
+    border-radius: 12px;
+    margin: 16px 0;
+    object-fit: cover;
+}
+.primary-btn {
+    width: 100%;
+    padding: 13px;
+    background: #526eff;
+    color: white;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.primary-btn:disabled { opacity: .6; cursor: wait; }
+.form-alert {
+    background: #421c2b;
+    color: #ffc5d2;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+#status { font-size: 14px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="face-page">
+    <div class="face-card">
+        <h1>Face Registration</h1>
+        <p>
+            Position your face inside the camera view.
+            We'll capture several samples to set up your account.
+        </p>
+
+        {% if error %}
+        <div class="form-alert">{{ error }}</div>
+        {% endif %}
+
+        <video id="camera" autoplay playsinline muted></video>
+        <p id="status">Starting camera...</p>
+
+        <form method="POST" id="faceForm">
+            <div id="images"></div>
+            <button class="primary-btn" id="captureBtn" type="button">
+                Capture Face Samples
+            </button>
+            <button class="primary-btn" id="submitBtn" type="submit"
+                    hidden disabled>
+                Complete Registration
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+const video = document.getElementById("camera");
+const statusText = document.getElementById("status");
+const captureBtn = document.getElementById("captureBtn");
+const submitBtn = document.getElementById("submitBtn");
+const imagesContainer = document.getElementById("images");
+
+let stream = null;
+
+async function startCamera() {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: 640, height: 480 },
+            audio: false
+        });
+        video.srcObject = stream;
+        statusText.textContent =
+            "Camera ready. Look directly at the camera.";
+    } catch (error) {
+        statusText.textContent =
+            "Camera unavailable. Allow camera access and reload.";
+        captureBtn.disabled = true;
+    }
+}
+
+captureBtn.addEventListener("click", async () => {
+    if (!stream) return;
+
+    captureBtn.disabled = true;
+    statusText.textContent = "Capturing samples... Keep your face visible.";
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 640;
+    canvas.height = 480;
+
+    const context = canvas.getContext("2d");
+    const hiddenInput = document.createElement("input");
+    hiddenInput.type = "hidden";
+    hiddenInput.name = "face_images";
+
+    for (let i = 0; i < 30; i++) {
+        context.drawImage(video, 0, 0, 640, 480);
+
+        const input = hiddenInput.cloneNode();
+        input.value = canvas.toDataURL("image/jpeg", 0.75);
+        imagesContainer.appendChild(input);
+
+        statusText.textContent =
+            `Captured ${i + 1} of 30 samples...`;
+
+        await new Promise(resolve => setTimeout(resolve, 180));
+    }
+
+    captureBtn.hidden = true;
+    submitBtn.hidden = false;
+    submitBtn.disabled = false;
+    statusText.textContent =
+        "Samples captured. Submit them to complete registration.";
+});
+
+document.getElementById("faceForm").addEventListener("submit", () => {
+    submitBtn.disabled = true;
+    statusText.textContent = "Saving face samples...";
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+});
+
+window.addEventListener("beforeunload", () => {
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+});
+
+startCamera();
+</script>
+{% endblock %}

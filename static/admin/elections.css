@@ -1,0 +1,25 @@
+/* ADMIN ELECTIONS - inherits admin-table from admin-layout.css */
+
+.sync-blockchain-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 10px;
+    background-color: #252b3b;
+    color: #ffffff;
+    border: 1px solid #3b4358;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.sync-blockchain-btn:hover {
+    background-color: #343d52;
+    border-color: #64748b;
+    color: #ffffff;
+    transform: translateY(-2px);
+}

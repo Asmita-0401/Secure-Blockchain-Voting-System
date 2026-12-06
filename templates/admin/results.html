@@ -1,0 +1,56 @@
+{% extends "admin/base.html" %}
+
+{% from "admin/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Election Results{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/results.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('results') }}
+
+    <main class="main">
+
+        {{ topbar('Election Results', 'View election results') }}
+
+        <section class="content">
+
+            <div class="page-header">
+        
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Election</th>
+                        <th>Status</th>
+                        <th>Total Votes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.name }}</td>
+                        <td>{{ result.status }}</td>
+                        <td>{{ result.total_votes }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No election results available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+{% endblock %}

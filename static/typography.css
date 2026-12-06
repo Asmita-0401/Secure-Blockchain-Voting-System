@@ -1,0 +1,99 @@
+/* =========================================================
+   AETHERVOTE — SHARED TYPOGRAPHY
+   Normal page content is standardized at 14px.
+   Main headings and decorative icons retain their page styles.
+   ========================================================= */
+
+:root {
+    --font-page-body: 14px;
+    --font-page-secondary: 13px;
+    --font-page-meta: 12px;
+}
+
+/* Base text and common content elements */
+body,
+p,
+li,
+td,
+th,
+label,
+input,
+select,
+textarea,
+button {
+    font-size: var(--font-page-body) !important;
+}
+
+/* Common descriptions and supporting content */
+.welcome p,
+.elections-header p,
+.header-left p,
+.profile-heading p,
+.status-header p,
+.voting-header p,
+.instruction-card p,
+.section-heading p,
+.section-subtitle,
+.card-subtitle,
+.success-description,
+.success-security p,
+.security-content p,
+.security-note p,
+.vote-status p,
+.stat-description,
+.status-stat-description,
+.election-type,
+.candidate-info p,
+.activity-text span,
+.profile-email {
+    font-size: var(--font-page-body) !important;
+    line-height: 1.55;
+}
+
+/* Supporting labels and compact metadata remain slightly smaller */
+.verification-status,
+.overall-status,
+.status-label,
+.stat-label,
+.status-stat-label,
+.meta-label,
+.detail span,
+.detail strong,
+.meta-value,
+.info-row span,
+.vote-status-title,
+.security-note strong,
+.detail-row span,
+.detail-row strong,
+.success-footer,
+.nav-label,
+.nav-link,
+.page-title p {
+    font-size: var(--font-page-secondary) !important;
+}
+
+/* Keep small status chips and tiny decorative labels readable */
+.open-badge,
+.active-badge,
+.voting-open-badge,
+.success-label,
+.candidate-position,
+.profile-tag {
+    font-size: var(--font-page-meta) !important;
+}
+
+/* Preserve the existing hierarchy of page and section headings. */
+h1,
+h2,
+h3,
+.welcome h1,
+.elections-header h1,
+.header-left h1,
+.status-header h1,
+.profile-heading h1,
+.voting-header h1,
+.success-card h1,
+.section-heading h2,
+.section-card h2 {
+    /* Intentionally inherit their individual heading sizes. */
+}

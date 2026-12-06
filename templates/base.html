@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+
+    <title>{% block title %}AetherVote{% endblock %}</title>
+
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='favicon.png') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Inter", sans-serif;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(67, 97, 238, 0.12), transparent 30%),
+            radial-gradient(circle at 85% 80%, rgba(114, 9, 183, 0.10), transparent 30%),
+            #070b14;
+        color: #f5f7fb;
+        min-height: 100vh;
+    }
+
+    button,
+    input {
+        font-family: inherit;
+    }
+
+    /* Hide the browser's native password-reveal eye (Edge/Chromium)
+       so only the custom toggle icon is shown */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+        display: none;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #4361ee, #7209b7);
+        box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+    }
+
+    .brand-mark span {
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .brand-name {
+        color: #ffffff;
+    }
+
+    .brand-name span {
+        color: #6f8cff;
+    }
+</style>
+
+{% block styles %}{% endblock %}
+
+</head>
+
+<body>
+
+    {% block content %}{% endblock %}
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

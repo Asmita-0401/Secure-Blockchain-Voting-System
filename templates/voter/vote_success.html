@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% from "voter/_sidebar_topbar.html" import sidebar, topbar with context %}
+
+{% block title %}Vote Submitted | AetherVote{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='voter-layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vote_success.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app">
+
+    {{ sidebar('elections') }}
+
+    <main class="main">
+
+        {{ topbar('Vote Submitted', 'Your voting process is complete') }}
+
+        <section class="vote-success-page">
+
+            <div class="success-card">
+
+                <!-- SUCCESS ICON -->
+                <div class="success-icon">
+                    <span>
+                        <i data-lucide="circle-check"></i>
+                    </span>
+                </div>
+
+                <!-- SUCCESS MESSAGE -->
+                <span class="success-label">
+                    VOTING COMPLETED
+                </span>
+
+                <h1>Your Vote Has Been Submitted Successfully!</h1>
+
+                <p class="success-description">
+                    Thank you for participating in the election.
+                    Your vote has been recorded successfully.
+                </p>
+
+                <!-- ELECTION DETAILS -->
+                <div class="success-details">
+
+                    <div class="detail-row">
+                        <span>Election</span>
+                        <strong>{{ election.name }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Position</span>
+                        <strong>{{ election.position }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Status</span>
+                        <strong class="status-completed">
+                            <i data-lucide="circle-check-big"></i>
+                            Submitted
+                        </strong>
+                    </div>
+
+                </div>
+
+                <!-- BLOCKCHAIN TRANSACTION -->
+                <div class="blockchain-details">
+
+                    <div class="blockchain-heading">
+                        <i data-lucide="blocks"></i>
+                        <span>Blockchain Transaction</span>
+                    </div>
+
+                    <span class="transaction-label">
+                        TRANSACTION HASH
+                    </span>
+
+                    <div class="transaction-hash">
+                        {{ transaction_hash }}
+                    </div>
+
+                    <div class="blockchain-status">
+                        <span class="blockchain-dot"></span>
+                        Recorded on blockchain
+                    </div>
+
+                </div>
+
+                <!-- SECURITY MESSAGE -->
+                <div class="success-security">
+
+                    <span>
+                        <i data-lucide="shield-check"></i>
+                    </span>
+
+                    <p>
+                        Your participation has been recorded.
+                        Each eligible voter is allowed to vote only once
+                        in this election.
+                    </p>
+
+                </div>
+
+                <!-- DASHBOARD BUTTON -->
+                <a href="{{ url_for('dashboard') }}"
+                   class="dashboard-btn">
+
+                    Return to Dashboard
+                    <i data-lucide="arrow-right"></i>
+
+                </a>
+
+                <p class="success-footer">
+                    Thank you for using AetherVote.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
